@@ -1,6 +1,10 @@
 while worcking:
 https://www.youtube.com/shorts/YP1jf1zOvU4
 
+<img width="512" height="512" alt="Copilot_20251218_214054-9" src="https://github.com/user-attachments/assets/174e8d44-5708-4aae-80b6-1613f6bb0f4c" />
+
+
+
 # Mustek-1200-UB-Plus-on-win10-11
 Use the Mustek 1200 UB Plus scanner 
 on Windows 10/11 via WSL and Linux SANE. 
