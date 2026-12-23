@@ -1,4 +1,4 @@
-while worcking:
+Proof of work:
 https://www.youtube.com/shorts/YP1jf1zOvU4
 
 <img width="512" height="512" alt="Copilot_20251218_214054-9" src="https://github.com/user-attachments/assets/174e8d44-5708-4aae-80b6-1613f6bb0f4c" />
@@ -6,7 +6,7 @@ https://www.youtube.com/shorts/YP1jf1zOvU4
 
 
 # Mustek-1200-UB-Plus-on-win10-11
-Use the Mustek 1200 UB Plus scanner 
+Use the Mustek 1200 UB Plus scanner (or the Trust Compact Scan USB 19200 which is a clone of this model)
 on Windows 10/11 via WSL and Linux SANE. 
 Windows handles USB forwarding, 
 Ubuntu WSL runs SANE with the gt68xx backend and firmware. 
@@ -194,6 +194,21 @@ Add this line at the END:
 
 Save and exit:
 CTRL+O → Enter → CTRL+X
+
+------------------------------------------------------------
+STEP 10.1 – GET SANE USER PERMISSIONS
+------------------------------------------------------------
+
+`systemctl is-active systemd-udevd` should return **active**
+
+Content of */etc/udev/rules.d/99-mustek-scanner.rules*
+```udev
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="05d8", ATTR{idProduct}=="4002", GROUP="scanner", MODE="0660"
+```
+- `sudo udevadm control --reload-rules` to activate the new rule
+
+`sudo usermod -aG scanner $USER`
+Re-login or install **util-linux-extra** to run `newgrp scanner`
 
 ------------------------------------------------------------
 STEP 11 – TEST THE SCANNER
